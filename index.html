@@ -1,0 +1,3366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guide complet pour personnaliser le thème WordPress Astra sur XAMPP localhost:90 - Pour ultra débutants">
+    <meta name="author" content="MODE 83 - Jean-Claude">
+    <meta property="og:title" content="Guide Personnalisation Thème Astral - XAMPP">
+    <meta property="og:description" content="Apprenez à personnaliser le thème Astral étape par étape">
+    <meta property="og:type" content="website">
+    
+    <title>🎨 Personnaliser Astra sur XAMPP - Guide pour ultra débutants</title>
+    
+    <!-- Bootstrap 5.3.0 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    
+    <!-- Font Awesome 6.4.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    
+    <!-- Prism.js pour syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" crossorigin="anonymous" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+    
+    <style>
+        /* ═══════════════════════════════════════════════════════
+           🎨 VARIABLES CSS - THÈME CLAIR ET SOMBRE
+           ═══════════════════════════════════════════════════════ */
+        :root {
+            /* Couleurs principales - Mode Clair */
+            --primary-color: #2563eb;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            
+            /* Couleurs de fond */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-code: #1e293b;
+            
+            /* Couleurs de texte - AMÉLIORATION CONTRASTE */
+            --text-primary: #1a202c;
+            --text-secondary: #2d3748;
+            --text-muted: #4a5568;
+            --text-inverse: #ffffff;
+            
+            /* Bordures et séparateurs */
+            --border-color: #e2e8f0;
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
+            
+            /* Ombres */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Polices */
+            --font-display: 'Poppins', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --font-code: 'Fira Code', 'Space Mono', monospace;
+            
+            /* Espacements */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            /* Transitions */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s ease;
+        }
+        
+        /* Mode Sombre - AMÉLIORATION CONTRASTE */
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-code: #0f172a;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-inverse: #0f172a;
+            
+            --border-color: #334155;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🎯 STYLES GLOBAUX
+           ═══════════════════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           📊 BARRE DE PROGRESSION
+           ═══════════════════════════════════════════════════════ */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🎨 HEADER / NAVIGATION
+           ═══════════════════════════════════════════════════════ */
+        .main-header {
+            background: var(--bg-primary);
+            border-bottom: 2px solid var(--border-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .main-header .navbar-brand {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+            background-color: var(--bg-secondary);
+        }
+        
+        .badge-xampp {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Bouton Mode Sombre */
+        #themeToggle {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        #themeToggle:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: rotate(180deg);
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🎯 HERO SECTION
+           ═══════════════════════════════════════════════════════ */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           📦 SECTIONS
+           ═══════════════════════════════════════════════════════ */
+        .content-section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .subsection-title {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.75rem;
+            color: var(--text-primary);
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        /* Tous les niveaux de titres */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-primary);
+        }
+        
+        h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        h5 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        h6 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🎴 CARDS
+           ═══════════════════════════════════════════════════════ */
+        .feature-card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            height: 100%;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-color);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .card-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        /* Amélioration visibilité générale */
+        p, li, td, th {
+            color: var(--text-secondary);
+        }
+        
+        strong, b {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        code {
+            background: var(--bg-tertiary);
+            color: var(--primary-color);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-size: 0.9em;
+        }
+        
+        [data-theme="dark"] code {
+            background: var(--bg-tertiary);
+            color: #60a5fa;
+        }
+        
+        kbd {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            border: 2px solid var(--border-color);
+            font-family: var(--font-code);
+            font-size: 0.875em;
+            font-weight: 600;
+        }
+        
+        /* Labels et form controls */
+        .form-label {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           ⚠️ ALERTS PERSONNALISÉS - AMÉLIORATION VISIBILITÉ
+           ═══════════════════════════════════════════════════════ */
+        .custom-alert {
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        
+        .custom-alert-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .custom-alert p,
+        .custom-alert li,
+        .custom-alert strong {
+            margin-bottom: 0.5rem;
+        }
+        
+        .custom-alert strong {
+            font-weight: 600;
+        }
+        
+        /* Mode clair */
+        .custom-alert-warning {
+            background-color: #fef3c7;
+            border-left-color: #f59e0b;
+            color: #78350f;
+        }
+        
+        .custom-alert-warning strong {
+            color: #78350f;
+        }
+        
+        .custom-alert-danger {
+            background-color: #fee2e2;
+            border-left-color: #ef4444;
+            color: #7f1d1d;
+        }
+        
+        .custom-alert-danger strong {
+            color: #7f1d1d;
+        }
+        
+        .custom-alert-info {
+            background-color: #dbeafe;
+            border-left-color: #3b82f6;
+            color: #1e3a8a;
+        }
+        
+        .custom-alert-info strong {
+            color: #1e3a8a;
+        }
+        
+        .custom-alert-success {
+            background-color: #d1fae5;
+            border-left-color: #10b981;
+            color: #064e3b;
+        }
+        
+        .custom-alert-success strong {
+            color: #064e3b;
+        }
+        
+        /* Mode sombre - AMÉLIORATION CONTRASTE */
+        [data-theme="dark"] .custom-alert-warning {
+            background-color: #451a03;
+            color: #fef3c7;
+            border-left-color: #f59e0b;
+        }
+        
+        [data-theme="dark"] .custom-alert-warning strong {
+            color: #fde68a;
+        }
+        
+        [data-theme="dark"] .custom-alert-danger {
+            background-color: #450a0a;
+            color: #fee2e2;
+            border-left-color: #ef4444;
+        }
+        
+        [data-theme="dark"] .custom-alert-danger strong {
+            color: #fca5a5;
+        }
+        
+        [data-theme="dark"] .custom-alert-info {
+            background-color: #172554;
+            color: #dbeafe;
+            border-left-color: #3b82f6;
+        }
+        
+        [data-theme="dark"] .custom-alert-info strong {
+            color: #93c5fd;
+        }
+        
+        [data-theme="dark"] .custom-alert-success {
+            background-color: #022c22;
+            color: #d1fae5;
+            border-left-color: #10b981;
+        }
+        
+        [data-theme="dark"] .custom-alert-success strong {
+            color: #6ee7b7;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           💻 BLOCS DE CODE
+           ═══════════════════════════════════════════════════════ */
+        .code-block-container {
+            position: relative;
+            margin: 1.5rem 0;
+        }
+        
+        .code-block-header {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-bottom: none;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .code-block-title {
+            font-family: var(--font-code);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .copy-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .copy-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .copy-btn.copied {
+            background: var(--success-color);
+        }
+        
+        pre[class*="language-"] {
+            margin: 0;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            border: 2px solid var(--border-color);
+            border-top: none;
+        }
+        
+        code[class*="language-"],
+        pre[class*="language-"] {
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           ✅ CHECKLIST INTERACTIVE - AMÉLIORATION VISIBILITÉ
+           ═══════════════════════════════════════════════════════ */
+        .checklist {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .checklist-item:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-color);
+        }
+        
+        .checklist-item.checked {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--success-color);
+        }
+        
+        .checklist-checkbox {
+            width: 28px;
+            height: 28px;
+            border: 3px solid var(--border-color);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        
+        .checklist-item.checked .checklist-checkbox {
+            background: var(--success-color);
+            border-color: var(--success-color);
+        }
+        
+        .checklist-checkbox i {
+            color: white;
+            font-size: 1rem;
+            display: none;
+        }
+        
+        .checklist-item.checked .checklist-checkbox i {
+            display: block;
+        }
+        
+        .checklist-item strong {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .checklist-item small {
+            color: var(--text-secondary) !important;
+            font-size: 0.875rem;
+        }
+        
+        /* Mode sombre spécifique pour checklist */
+        [data-theme="dark"] .checklist-item small {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="dark"] .checklist-item strong {
+            color: var(--text-primary);
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🌳 ARBORESCENCE DE FICHIERS
+           ═══════════════════════════════════════════════════════ */
+        .file-tree {
+            background: var(--bg-code);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+        
+        .file-tree-line {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0;
+        }
+        
+        .file-icon {
+            color: #fbbf24;
+        }
+        
+        .folder-icon {
+            color: #60a5fa;
+        }
+        
+        .file-name {
+            color: #e2e8f0;
+        }
+        
+        .file-comment {
+            color: #94a3b8;
+            margin-left: auto;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🎮 GÉNÉRATEURS INTERACTIFS
+           ═══════════════════════════════════════════════════════ */
+        .generator-container {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .generator-title {
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control,
+        .form-select {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 0.75rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            background: var(--bg-primary);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            color: var(--text-primary);
+        }
+        
+        .preview-area {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           📊 QUIZ
+           ═══════════════════════════════════════════════════════ */
+        .quiz-container {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .quiz-question {
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        .quiz-option {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .quiz-option:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-color);
+        }
+        
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success-color);
+        }
+        
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger-color);
+        }
+        
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .quiz-feedback.correct {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+        
+        .quiz-feedback.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🎯 BADGES NIVEAU
+           ═══════════════════════════════════════════════════════ */
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        
+        .level-easy {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+            border: 2px solid var(--success-color);
+        }
+        
+        .level-medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+            border: 2px solid var(--warning-color);
+        }
+        
+        .level-hard {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+            border: 2px solid var(--danger-color);
+        }
+        
+        /* Mode sombre pour badges */
+        [data-theme="dark"] .level-easy {
+            background: rgba(16, 185, 129, 0.2);
+        }
+        
+        [data-theme="dark"] .level-medium {
+            background: rgba(245, 158, 11, 0.2);
+        }
+        
+        [data-theme="dark"] .level-hard {
+            background: rgba(239, 68, 68, 0.2);
+        }
+        
+        /* Styles supplémentaires pour meilleure visibilité */
+        small {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        
+        del {
+            color: var(--danger-color);
+            text-decoration: line-through;
+        }
+        
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+        
+        .text-success {
+            color: var(--success-color) !important;
+        }
+        
+        .text-danger {
+            color: var(--danger-color) !important;
+        }
+        
+        .text-warning {
+            color: var(--warning-color) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+        
+        ol, ul {
+            color: var(--text-secondary);
+        }
+        
+        ol li, ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🎨 ACCORDION PERSONNALISÉ - AMÉLIORATION VISIBILITÉ
+           ═══════════════════════════════════════════════════════ */
+        .accordion-button {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-weight: 600;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .accordion-body {
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+        }
+        
+        .accordion-body strong {
+            color: var(--text-primary);
+        }
+        
+        .accordion-body ol,
+        .accordion-body ul {
+            color: var(--text-secondary);
+        }
+        
+        .accordion-item {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🔄 TABS PERSONNALISÉS
+           ═══════════════════════════════════════════════════════ */
+        .nav-tabs {
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--text-secondary);
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            border-bottom-color: var(--primary-color);
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: transparent;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           📱 RESPONSIVE
+           ═══════════════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .subsection-title {
+                font-size: 1.5rem;
+            }
+            
+            .content-section {
+                padding: 2rem 0;
+            }
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           ✨ ANIMATIONS
+           ═══════════════════════════════════════════════════════ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* ═══════════════════════════════════════════════════════
+           🎯 FOOTER
+           ═══════════════════════════════════════════════════════ */
+        .site-footer {
+            background: var(--bg-secondary);
+            border-top: 2px solid var(--border-color);
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+        
+        .footer-link:hover {
+            color: var(--primary-color);
+            padding-left: 0.5rem;
+        }
+        
+        /* Scroll to top button */
+        #scrollToTop {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            z-index: 999;
+        }
+        
+        #scrollToTop:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        #scrollToTop.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre de progression -->
+    <div id="progressBar"></div>
+    
+    <!-- Header -->
+    <header class="main-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="#intro">
+                    <span>🎨</span>
+                    <span>Guide Astra XAMPP</span>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#intro">Introduction</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#xampp-config">Configuration</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#theme-enfant">Thème Enfant</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#module-polices">Polices</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#module-couleurs">Couleurs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#faq">FAQ</a>
+                        </li>
+                        <li class="nav-item ms-3">
+                            <span class="badge-xampp">
+                                <i class="fas fa-server"></i>
+                                <span>localhost:90</span>
+                            </span>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <button id="themeToggle" title="Changer le thème">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content text-center">
+                <h1 class="hero-title">🎨 Personnaliser le thème Astra</h1>
+                <p class="hero-subtitle">Guide ultra complet pour débutants sur XAMPP localhost:90</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="#intro" class="btn btn-light btn-lg">
+                        <i class="fas fa-rocket me-2"></i>
+                        Commencer
+                    </a>
+                    <a href="#theme-enfant" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-code me-2"></i>
+                        Créer thème enfant
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <main class="container my-5">
+        
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 1 : INTRODUCTION
+             ═══════════════════════════════════════════════════════ -->
+        <section id="intro" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-book-open"></i>
+                Introduction
+            </h2>
+            <p class="section-subtitle">Bienvenue dans ce guide ultra complet pour personnaliser le thème WordPress Astral sur ton environnement de développement local XAMPP !</p>
+            
+            <!-- Présentation Astra -->
+            <h3 class="subsection-title">
+                <i class="fas fa-star"></i>
+                Qu'est-ce que le thème Astra ?
+            </h3>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4 class="card-title">Thème WordPress Moderne</h4>
+                        <p class="card-text">Astra est un thème WordPress léger, rapide et hautement personnalisable. <br> C'est l'un des thèmes gratuits les plus populaires de WordPress avec plus de 1 million d'installations actives ! <br> Il offre une base solide que vous allez apprendre à personnaliser complètement.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4 class="card-title">Ce que vous allez apprendre</h4>
+                        <p class="card-text">Modifier les polices, changer les couleurs, ajouter du texte, créer des éléments visuels, et bien plus encore - le tout sans casser ton thème grâce au système de thème enfant !</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Environnement XAMPP -->
+            <h3 class="subsection-title">
+                <i class="fas fa-server"></i>
+                Comprendre l'environnement XAMPP
+            </h3>
+            
+            <div class="custom-alert custom-alert-info">
+                <i class="fas fa-info-circle custom-alert-icon"></i>
+                <div>
+                    <strong>XAMPP, c'est quoi ?</strong>
+                    <p class="mb-0">XAMPP est un ensemble de logiciels qui transforme votre ordinateur en serveur web local. <br>
+                         Cela vous permet de développer et tester votre site WordPress directement sur votre machine, sans avoir besoin d'être connecté à internet !</p>
+                </div>
+            </div>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="feature-card text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h5 class="card-title">Apache</h5>
+                        <p class="card-text">Serveur web<br>Port <strong>90</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="feature-card text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h5 class="card-title">MySQL</h5>
+                        <p class="card-text">Base de données<br>Port <strong>3306</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="feature-card text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fab fa-php"></i>
+                        </div>
+                        <h5 class="card-title">PHP</h5>
+                        <p class="card-text">Langage serveur<br>Version 8.x</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="feature-card text-center">
+                        <div class="card-icon mx-auto">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h5 class="card-title">phpMyAdmin</h5>
+                        <p class="card-text">Gestion BDD<br>Interface web</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Arborescence WordPress -->
+            <h3 class="subsection-title">
+                <i class="fas fa-folder-tree"></i>
+                Arborescence des fichiers WordPress
+            </h3>
+            
+            <div class="file-tree">
+<pre>📁 C:\xampp\
+├── 📁 htdocs\
+│   └── 📁 [nom-de-votre-site]\        ← Votre site WordPress
+│       ├── 📁 wp-admin\              ← Interface d'administration
+│       ├── 📁 wp-content\            ← <strong>CONTENU IMPORTANT</strong>
+│       │   ├── 📁 themes\            ← 🎨 <strong>LES THÈMES SONT ICI</strong>
+│       │   │   ├── 📁 astra\            ← Thème parent (NE PAS MODIFIER)
+│       │   │   └── 📁 astra-child\      ← Thème enfant (À CRÉER)
+│       │   ├── 📁 plugins\           ← Extensions WordPress
+│       │   └── 📁 uploads\           ← Images et médias
+│       ├── 📁 wp-includes\           ← Fichiers core WordPress
+│       └── 📄 wp-config.php          ← Configuration base de données
+├── 📁 mysql\                         ← Base de données
+├── 📁 php\                           ← Interpréteur PHP
+└── 📁 apache\                        ← Serveur web</pre>
+            </div>
+            
+            <div class="mt-3">
+                <button class="btn btn-primary" onclick="copyToClipboard('C:\\xampp\\htdocs\\')">
+                    <i class="fas fa-copy me-2"></i>
+                    Copier le chemin htdocs
+                </button>
+                <button class="btn btn-outline-primary ms-2" onclick="copyToClipboard('C:\\xampp\\htdocs\\[votre-site]\\wp-content\\themes\\')">
+                    <i class="fas fa-copy me-2"></i>
+                    Copier le chemin themes
+                </button>
+            </div>
+            
+            <!-- Checklist Prérequis -->
+            <h3 class="subsection-title">
+                <i class="fas fa-clipboard-check"></i>
+                Checklist des prérequis
+            </h3>
+            
+            <div class="checklist" id="checklistPrerequis">
+                <div class="checklist-item" data-key="xampp-installed">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>XAMPP installé et fonctionnel</strong>
+                        <br>
+                        <small class="text-muted">Téléchargé depuis apachefriends.org</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="apache-running">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Apache démarré sur le port 90</strong>
+                        <br>
+                        <small class="text-muted">Voyant vert dans XAMPP Control Panel</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="mysql-running">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>MySQL démarré</strong>
+                        <br>
+                        <small class="text-muted">Voyant vert dans XAMPP Control Panel</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="wordpress-installed">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>WordPress installé dans htdocs</strong>
+                        <br>
+                        <small class="text-muted">Dossier C:\xampp\htdocs\[votre-site]\</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="site-accessible">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Accès à http://localhost:90/[votre-site]/ vérifié</strong>
+                        <br>
+                        <small class="text-muted">Le site s'affiche correctement</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="admin-accessible">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Accès à l'admin WordPress vérifié</strong>
+                        <br>
+                        <small class="text-muted">http://localhost:90/[votre-site]/wp-admin/</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="astra-installed">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Thème Astra installé et activé</strong>
+                        <br>
+                        <small class="text-muted">Apparence → Thèmes</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="vscode-installed">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Éditeur de code installé</strong>
+                        <br>
+                        <small class="text-muted">VS Code recommandé (code.visualstudio.com)</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Avertissement Thème Enfant -->
+            <div class="custom-alert custom-alert-danger mt-4">
+                <i class="fas fa-exclamation-triangle custom-alert-icon"></i>
+                <div>
+                    <strong>⚠️ ATTENTION : Ne JAMAIS modifier directement le thème parent !</strong>
+                    <p class="mb-2">Si vous modifiez directement les fichiers du thème Astral (le thème parent), toutes tes modifications seront <strong>PERDUES</strong> lors de la prochaine mise à jour du thème.</p>
+                    <p class="mb-0"><strong>Solution :</strong> Créer un <strong>thème enfant</strong> (child theme) qui héritera des fonctionnalités d'Astral tout en préservant tes personnalisations. <br> C'est ce qu'on va faire dans la section suivante !</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 2 : VÉRIFIER LA CONFIGURATION XAMPP
+             ═══════════════════════════════════════════════════════ -->
+        <section id="xampp-config" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-cogs"></i>
+                Vérifier la configuration XAMPP (Port 90)
+            </h2>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-question-circle"></i>
+                Pourquoi le port 90 ?
+            </h3>
+            
+            <p>Par défaut, Apache utilise le port 80. Mais sur Windows, ce port est souvent déjà occupé par :</p>
+            <ul>
+                <li><strong>Skype</strong> (désactiver "Utiliser les ports 80 et 443" dans les paramètres)</li>
+                <li><strong>IIS</strong> (Internet Information Services de Windows)</li>
+                <li><strong>World Wide Web Publishing Service</strong></li>
+            </ul>
+            
+            <p>Pour éviter ces conflits, on configure Apache sur le port <strong>90</strong>.</p>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-check-circle"></i>
+                Vérifier que tout fonctionne
+            </h3>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-1"></i>
+                        </div>
+                        <h5 class="card-title">XAMPP Control Panel</h5>
+                        <p class="card-text">Ouvrez le panneau de contrôle XAMPP et vérifiez que :</p>
+                        <ul class="mb-0">
+                            <li>Apache affiche "Port(s): <strong>90</strong>"</li>
+                            <li>Les voyants sont <span class="text-success">verts</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-2"></i>
+                        </div>
+                        <h5 class="card-title">Tester Apache</h5>
+                        <p class="card-text">Cliquez sur "Admin" à côté d'Apache ou ouvre :</p>
+                        <code>http://localhost:90/</code>
+                        <p class="mt-2 mb-0">Vous devriez voir le dashboard XAMPP.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-3"></i>
+                        </div>
+                        <h5 class="card-title">Tester votre site</h5>
+                        <p class="card-text">Ouvrez votre navigateur et allez sur :</p>
+                        <code>http://localhost:90/[votre-site]/</code>
+                        <p class="mt-2 mb-0">Votre site WordPress devrait s'afficher !</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-wrench"></i>
+                Résolution des problèmes courants
+            </h3>
+            
+            <div class="accordion" id="troubleshootingAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problem1">
+                            <i class="fas fa-times-circle text-danger me-2"></i>
+                            Apache ne démarre pas
+                        </button>
+                    </h2>
+                    <div id="problem1" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                        <div class="accordion-body">
+                            <strong>Solutions :</strong>
+                            <ol>
+                                <li>Vérifiez qu'aucun autre programme n'utilise le port 90</li>
+                                <li>Redémarrez XAMPP en tant qu'administrateur</li>
+                                <li>Désactivez temporairement votre antivirus/pare-feu</li>
+                                <li>Dans le panneau XAMPP, cliquez sur "Config" → "Apache (httpd.conf)" et cherchez "Listen 90"</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problem2">
+                            <i class="fas fa-file-excel text-warning me-2"></i>
+                            Page blanche sur localhost:90
+                        </button>
+                    </h2>
+                    <div id="problem2" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                        <div class="accordion-body">
+                            <strong>Solutions :</strong>
+                            <ol>
+                                <li>Vérifiez que PHP est bien installé et activé dans XAMPP</li>
+                                <li>Regardez les logs Apache : XAMPP Control Panel → Logs → Apache (error.log)</li>
+                                <li>Vérifiez les permissions du dossier htdocs (lecture/écriture)</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problem3">
+                            <i class="fas fa-database text-danger me-2"></i>
+                            Erreur de connexion à la base de données
+                        </button>
+                    </h2>
+                    <div id="problem3" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                        <div class="accordion-body">
+                            <strong>Solutions :</strong>
+                            <ol>
+                                <li>Vérifiez que MySQL est démarré (voyant vert)</li>
+                                <li>Ouvrez <code>wp-config.php</code> et vérifiez :
+                                    <ul>
+                                        <li>DB_NAME : nom de ta base de données</li>
+                                        <li>DB_USER : root</li>
+                                        <li>DB_PASSWORD : (vide par défaut)</li>
+                                        <li>DB_HOST : localhost</li>
+                                    </ul>
+                                </li>
+                                <li>Vérifiez que la base de données existe dans phpMyAdmin</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 3 : CRÉER UN THÈME ENFANT
+             ═══════════════════════════════════════════════════════ -->
+        <section id="theme-enfant" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-child"></i>
+                Créer un thème enfant (Child Theme)
+            </h2>
+            <p class="section-subtitle">⚠️ ÉTAPE OBLIGATOIRE avant toute modification ! <br> C'est la base pour personnaliser Astra sans risque.</p>
+            
+            <!-- Explication concept thème enfant -->
+            <div class="row g-4 mb-4">
+                <div class="col-12">
+                    <div class="custom-alert custom-alert-warning">
+                        <i class="fas fa-lightbulb custom-alert-icon"></i>
+                        <div>
+                            <strong>🤔 C'est quoi un "thème enfant" ?</strong>
+                            <p class="mb-2">Imaginez que le thème Astra est un <strong>livre</strong> que vous empruntez à la bibliothèque. <br>
+                                 Vous ne pouvez pas écrire dedans directement ! <br> Si vous le faites, quand vous rendrez le livre (= quand Astra sera mis à jour), tout ce que vous avez écrit disparaîtra.</p>
+                            <p class="mb-2">Le <strong>thème enfant</strong>, c'est comme une <strong>feuille transparente</strong> que vous posez sur le livre : vous pouvez dessiner dessus ce que vous'vous voulez, et quand on change le livre en dessous, votre feuille reste intacte avec tous vos dessins ! 🎨</p>
+                            <p class="mb-0"><strong>En clair :</strong> Toutes vos modifications seront dans le thème enfant, et le thème parent Astra reste intact. <br> Quand Astra se met à jour, vous gardez toutes vos personnalisations !</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card text-center">
+                        <h5 class="card-title text-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            ❌ SANS thème enfant
+                        </h5>
+                        <div class="my-3">
+                            <div class="p-3 bg-danger bg-opacity-10 border border-danger rounded">
+                                <p class="mb-2"><strong>Thème Astra</strong></p>
+                                <p class="text-muted small mb-2">Vous modifiez directement</p>
+                                <p class="mb-2">⬇️ Mise à jour Astra</p>
+                                <p class="text-danger mb-0"><strong>💥 Toutes tes modifications = PERDUES !</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card text-center">
+                        <h5 class="card-title text-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            ✅ AVEC thème enfant
+                        </h5>
+                        <div class="my-3">
+                            <div class="p-3 bg-success bg-opacity-10 border border-success rounded">
+                                <p class="mb-2"><strong>Thème Astra</strong> (intact)</p>
+                                <p class="mb-2">⬆️</p>
+                                <p class="mb-2"><strong>Thème Enfant</strong> (tes modifs)</p>
+                                <p class="mb-2">⬇️ Mise à jour Astra</p>
+                                <p class="text-success mb-0"><strong>✅ Tes modifications = CONSERVÉES !</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vue d'ensemble des étapes -->
+            <div class="custom-alert custom-alert-info mb-4">
+                <i class="fas fa-info-circle custom-alert-icon"></i>
+                <div>
+                    <strong>📋 Vue d'ensemble : Voici les 5 étapes que nous allons suivre ensemble</strong>
+                    <ol class="mb-0 mt-2">
+                        <li><strong>Créer un dossier</strong> pour votre thème enfant</li>
+                        <li><strong>Créer un fichier style.css</strong> (carte d'identité du thème)</li>
+                        <li><strong>Créer un fichier functions.php</strong> (pour charger les styles)</li>
+                        <li><strong>Activer le thème enfant</strong> dans WordPress</li>
+                        <li><strong>Vérifier que tout fonctionne</strong></li>
+                    </ol>
+                    <p class="mt-2 mb-0"><strong>⏱️ Temps estimé :</strong> 10-15 minutes pour un débutant</p>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 1 : Créer le dossier -->
+            <div class="mt-5">
+                <h3 class="subsection-title">
+                    <span class="badge bg-primary me-2">1</span>
+                    <i class="fas fa-folder-plus"></i>
+                    Créer le dossier du thème enfant
+                </h3>
+                
+                <div class="custom-alert custom-alert-info mb-4">
+                    <i class="fas fa-map-marker-alt custom-alert-icon"></i>
+                    <div>
+                        <strong>📍 Où créer le dossier ?</strong>
+                        <p class="mb-1">Dans le dossier des thèmes WordPress, à côté du thème Astra :</p>
+                        <code style="font-size: 0.95rem;">C:\xampp\htdocs\[vtre-site]\wp-content\themes\</code>
+                    </div>
+                </div>
+                
+                <h4 class="mt-4 mb-3"><i class="fas fa-desktop me-2"></i>Méthode 1 : Via l'Explorateur Windows (RECOMMANDÉE pour débutants)</h4>
+                
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <div class="feature-card text-center h-100">
+                            <div class="card-icon mx-auto bg-primary">
+                                <strong style="color: white;">1</strong>
+                            </div>
+                            <p class="card-text"><strong>Ouvrez l'Explorateur</strong><br>Cliquez sur l'icône 📁 dans ta barre des tâches<br>ou appuie sur<br><kbd>Win</kbd> + <kbd>E</kbd></p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="feature-card text-center h-100">
+                            <div class="card-icon mx-auto bg-primary">
+                                <strong style="color: white;">2</strong>
+                            </div>
+                            <p class="card-text"><strong>Naviguez vers</strong><br>Dans la barre d'adresse en haut, copiez-collez :<br><code style="font-size: 0.8rem;">C:\xampp\htdocs</code><br>puis appuie sur <kbd>Entrée</kbd></p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="feature-card text-center h-100">
+                            <div class="card-icon mx-auto bg-primary">
+                                <strong style="color: white;">3</strong>
+                            </div>
+                            <p class="card-text"><strong>Entrez dans les dossiers</strong><br>Double-cliquez sur :<br>📁 [votre-site]<br>📁 wp-content<br>📁 themes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="feature-card text-center h-100">
+                            <div class="card-icon mx-auto bg-success">
+                                <strong style="color: white;">4</strong>
+                            </div>
+                            <p class="card-text"><strong>Créez le dossier</strong><br>Clic droit dans l'espace vide<br>→ Nouveau<br>→ Dossier<br>Nommez-le :<br><code>astra-child</code></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="custom-alert custom-alert-warning mt-4">
+                    <i class="fas fa-exclamation-triangle custom-alert-icon"></i>
+                    <div>
+                        <strong>⚠️ IMPORTANT - Règles pour le nom du dossier :</strong>
+                        <ul class="mb-0">
+                            <li>✅ Tout en <strong>minuscules</strong> : <code>astra-child</code></li>
+                            <li>✅ Utilisez des <strong>tirets</strong> pour séparer les mots : <code>-</code></li>
+                            <li>❌ PAS de majuscules : <del>Astra-Child</del></li>
+                            <li>❌ PAS d'espaces : <del>astra child</del></li>
+                            <li>❌ PAS de caractères spéciaux : <del>astra_enfant</del>, <del>astra@child</del></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h4 class="mt-4 mb-3"><i class="fas fa-code me-2"></i>Méthode 2 : Via VS Code (pour ceux qui préfèrent)</h4>
+                
+                <div class="accordion mb-4" id="vscodeMethod">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vscode-steps">
+                                <i class="fas fa-laptop-code me-2"></i>
+                                Cliquer ici pour voir les étapes avec VS Code
+                            </button>
+                        </h2>
+                        <div id="vscode-steps" class="accordion-collapse collapse" data-bs-parent="#vscodeMethod">
+                            <div class="accordion-body">
+                                <ol>
+                                    <li><strong>Ouvrez VS Code</strong></li>
+                                    <li>Menu <strong>Fichier → Ouvrir le dossier</strong></li>
+                                    <li>Naviguez vers <code>C:\xampp\htdocs\[ton-site]</code> et cliquez sur <strong>Sélectionner le dossier</strong></li>
+                                    <li>Dans le panneau de gauche, cliquez-droit sur le dossier <code>themes</code></li>
+                                    <li>Choisissez <strong>Nouveau dossier</strong></li>
+                                    <li>Nommez-le <code>astra-child</code></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center my-4">
+                    <button class="btn btn-primary btn-lg" onclick="copyToClipboard('C:\\xampp\\htdocs\\[ton-site]\\wp-content\\themes\\')">
+                        <i class="fas fa-copy me-2"></i>
+                        Copier le chemin complet
+                    </button>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 2 : Créer style.css -->
+            <div class="mt-5">
+                <h3 class="subsection-title">
+                    <span class="badge bg-primary me-2">2</span>
+                    <i class="fas fa-file-code"></i>
+                    Créer le fichier style.css
+                </h3>
+                
+                <div class="custom-alert custom-alert-info mb-4">
+                    <i class="fas fa-id-card custom-alert-icon"></i>
+                    <div>
+                        <strong>📝 À quoi sert style.css ?</strong>
+                        <p class="mb-0">C'est la <strong>carte d'identité</strong> de votre thème enfant. <br> Il dit à WordPress : "Hey ! Je suis un thème enfant qui s'appelle Astra Child, et mon parent est Astra". <br> Sans ce fichier, WordPress ne reconnaîtra pas votre thème enfant !</p>
+                    </div>
+                </div>
+                
+                <h4 class="mt-4 mb-3"><i class="fas fa-hand-pointer me-2"></i>Comment créer ce fichier ? (Méthode simple)</h4>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="feature-card text-center h-100">
+                            <div class="card-icon mx-auto bg-primary">
+                                <strong style="color: white;">1</strong>
+                            </div>
+                            <p class="card-text"><strong>Ouvrez le Bloc-notes</strong><br>Cherchez "Bloc-notes" ou "Notepad" dans le menu Démarrer de Windows</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="feature-card text-center h-100">
+                            <div class="card-icon mx-auto bg-primary">
+                                <strong style="color: white;">2</strong>
+                            </div>
+                            <p class="card-text"><strong>Copiez le code</strong><br>Cliquez sur le bouton "Copier" sous le code ci-dessous</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="feature-card text-center h-100">
+                            <div class="card-icon mx-auto bg-success">
+                                <strong style="color: white;">3</strong>
+                            </div>
+                            <p class="card-text"><strong>Collez et enregistrez</strong><br>Collez dans le Bloc-notes<br><strong>Fichier → Enregistrer sous...</strong></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="custom-alert custom-alert-warning mb-4">
+                    <i class="fas fa-exclamation-circle custom-alert-icon"></i>
+                    <div>
+                        <strong>⚠️ ATTENTION lors de l'enregistrement :</strong>
+                        <ol class="mb-0">
+                            <li><strong>Nom du fichier :</strong> <code>style.css</code> (exactement comme ça, avec le .css)</li>
+                            <li><strong>Type de fichier :</strong> Choisissez "Tous les fichiers (*.*)" dans la liste déroulante</li>
+                            <li><strong>Encodage :</strong> Choisissez "UTF-8" si l'option est disponible</li>
+                            <li><strong>Emplacement :</strong> <code>C:\xampp\htdocs\[votre-site]\wp-content\themes\astra-child\</code></li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <p class="mb-3"><strong>Voici le code à copier-coller :</strong></p>
+            
+            <div class="code-block-container">
+                <div class="code-block-header">
+                    <span class="code-block-title">📄 C:\xampp\htdocs\[votre-site]\wp-content\themes\astra-child\ <span class="code-block-title">style.css</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'style-css-code')">
+                        <i class="fas fa-copy"></i>
+                        <span>Copier</span>
+                    </button>
+                </div>
+                <pre><code id="style-css-code" class="language-css">/*
+ ╔═══════════════════════════════════════════════════════════════╗
+ ║                    THÈME ENFANT ASTRA                         ║
+ ║         Configuration pour XAMPP localhost:90                 ║
+ ╚═══════════════════════════════════════════════════════════════╝
+
+ Theme Name:   Astra Child
+ Description:  Thème enfant personnalisé basé sur Astra
+ Author:       [Votre Nom]
+ Author URI:   http://localhost:90/[votre-site]/
+ Template:     astra
+ Version:      1.0.0
+ License:      GNU General Public License v2 or later
+ License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+ Text Domain:  astra-child
+
+ ═══════════════════════════════════════════════════════════════
+ IMPORTANT : La ligne "Template" doit correspondre EXACTEMENT
+ au nom du dossier du thème parent (astra)
+ ═══════════════════════════════════════════════════════════════
+*/
+
+/* ══════════════════════════════════════════════════════════════
+   🎨 VOS PERSONNALISATIONS COMMENCENT ICI
+   Tout le CSS que vous ajoutez ci-dessous écrasera les styles
+   du thème parent Astra
+   ══════════════════════════════════════════════════════════════ */
+</code></pre>
+            </div>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-file-code"></i>
+                Étape 3 : Créer functions.php
+            </h3>
+            
+            <div class="custom-alert custom-alert-info mb-4">
+                <i class="fas fa-question-circle custom-alert-icon"></i>
+                <div>
+                    <strong>📝 À quoi sert functions.php ?</strong>
+                    <p class="mb-0">C'est le <strong>cerveau</strong> de votre thème enfant. <br> 
+                        Il dit à WordPress : "Charge d'abord les styles du thème parent Astra, puis charge mes propres styles par-dessus". <br> 
+                        Sans ce fichier, vos modifications CSS ne s'appliqueront pas correctement !</p>
+                </div>
+            </div>
+            
+            <h4 class="mt-4 mb-3"><i class="fas fa-hand-pointer me-2"></i>Comment créer ce fichier ?</h4>
+            
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="feature-card text-center h-100">
+                        <div class="card-icon mx-auto bg-primary">
+                            <strong style="color: white;">1</strong>
+                        </div>
+                        <p class="card-text"><strong>Ouvrez le Bloc-notes</strong><br>(ou réutilisez celui qui est déjà ouvert)</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card text-center h-100">
+                        <div class="card-icon mx-auto bg-primary">
+                            <strong style="color: white;">2</strong>
+                        </div>
+                        <p class="card-text"><strong>Copiez le code</strong><br>Utilisez le bouton "Copier" ci-dessous</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card text-center h-100">
+                        <div class="card-icon mx-auto bg-success">
+                            <strong style="color: white;">3</strong>
+                        </div>
+                        <p class="card-text"><strong>Enregistrez le nouveau fichier</strong><br><code>functions.php</code><br>dans le même dossier<br><code>astra-child</code></p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="mb-3"><strong>Voici le code à copier-coller :</strong></p>
+            
+            <div class="code-block-container">
+                <div class="code-block-header">
+                    <span class="code-block-title">📄 C:\xampp\htdocs\[votre-site]\wp-content\themes\astra-child\functions.php</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'functions-php-code')">
+                        <i class="fas fa-copy"></i>
+                        <span>Copier</span>
+                    </button>
+                </div>
+                <pre><code id="functions-php-code" class="language-php">&lt;?php
+/**
+ * ╔═══════════════════════════════════════════════════════════════╗
+ * ║            FUNCTIONS.PHP - THÈME ENFANT ASTRA                 ║
+ * ║              Environnement XAMPP localhost:90                 ║
+ * ╚═══════════════════════════════════════════════════════════════╝
+ */
+
+// Sécurité : Empêcher l'accès direct au fichier
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Charger les feuilles de style
+ */
+function astra_child_enqueue_styles() {
+    
+    // Charger le CSS du thème parent (Astra)
+    wp_enqueue_style(
+        'astra-parent-style',
+        get_template_directory_uri() . '/style.css',
+        array(),
+        wp_get_theme('astra')->get('Version')
+    );
+    
+    // Charger le CSS du thème enfant
+    wp_enqueue_style(
+        'astra-child-style',
+        get_stylesheet_uri(),
+        array( 'astra-parent-style' ),
+        wp_get_theme()->get('Version')
+    );
+    
+}
+add_action( 'wp_enqueue_scripts', 'astra_child_enqueue_styles' );
+
+/**
+ * ══════════════════════════════════════════════════════════════
+ * VOS FONCTIONS PERSONNALISÉES ICI
+ * ══════════════════════════════════════════════════════════════
+ */
+</code></pre>
+            </div>
+            
+            <h3 class="subsection-title mt-5">
+                <span class="badge bg-primary me-2">4</span>
+                <i class="fas fa-toggle-on"></i>
+                Activer le thème enfant dans WordPress
+            </h3>
+            
+            <div class="custom-alert custom-alert-success mb-4">
+                <i class="fas fa-check-circle custom-alert-icon"></i>
+                <div>
+                    <strong>🎉 Bravo ! Vous avez créé les 2 fichiers importants !</strong>
+                    <p class="mb-0">Il ne reste plus qu'à dire à WordPress d'utiliser votre thème enfant au lieu du thème parent. <br> C'est très simple, suivez ces étapes :</p>
+                </div>
+            </div>
+            
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-6">
+                    <div class="feature-card text-center h-100">
+                        <div class="card-icon mx-auto bg-primary">
+                            <i class="fas fa-1"></i>
+                        </div>
+                        <h6 class="card-title">Ouvrez votre navigateur</h6>
+                        <p class="card-text small">Chrome, Firefox, Edge... peu importe</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6">
+                    <div class="feature-card text-center h-100">
+                        <div class="card-icon mx-auto bg-primary">
+                            <i class="fas fa-2"></i>
+                        </div>
+                        <h6 class="card-title">Allez sur l'admin WordPress</h6>
+                        <p class="card-text small">Tapez dans la barre d'adresse :<br><code style="font-size: 0.75rem;">localhost:90/[votre-site]/wp-admin/</code></p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6">
+                    <div class="feature-card text-center h-100">
+                        <div class="card-icon mx-auto bg-primary">
+                            <i class="fas fa-3"></i>
+                        </div>
+                        <h6 class="card-title">Connectez-vous</h6>
+                        <p class="card-text small">Entrez votre nom d'utilisateur et mot de passe WordPress</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6">
+                    <div class="feature-card text-center h-100">
+                        <div class="card-icon mx-auto bg-primary">
+                            <i class="fas fa-4"></i>
+                        </div>
+                        <h6 class="card-title">Menu Apparence</h6>
+                        <p class="card-text small">Dans le menu de gauche, cliquez sur<br><strong>Apparence → Thèmes</strong></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="custom-alert custom-alert-info mb-4">
+                <i class="fas fa-eye custom-alert-icon"></i>
+                <div>
+                    <strong>👀 Ce que vous allez voir :</strong>
+                    <p class="mb-2">Sur la page des thèmes, vous verrez maintenant <strong>3 thèmes</strong> :</p>
+                    <ol class="mb-0">
+                        <li><strong>Astra</strong> (le thème parent) - avec une étiquette "Parent"</li>
+                        <li><strong>Astra Child</strong> (votre thème enfant) - celui qu'on vient de créer ! 🎉</li>
+                        <li>Probablement un ou deux autres thèmes
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="feature-card text-center h-100">
+                        <div class="card-icon mx-auto bg-success">
+                            <i class="fas fa-5"></i>
+                        </div>
+                        <h6 class="card-title">Trouvez "Astra Child"</h6>
+                        <p class="card-text">Survolez la vignette du thème <strong>Astra Child</strong> avec votre souris</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="feature-card text-center h-100">
+                        <div class="card-icon mx-auto bg-success">
+                            <i class="fas fa-6"></i>
+                        </div>
+                        <h6 class="card-title">Cliquez sur "Activer"</h6>
+                        <p class="card-text">Un bouton bleu <strong>"Activer"</strong> apparaît sous la vignette. <br> 
+                            Cliquez dessus !</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="custom-alert custom-alert-success">
+                <i class="fas fa-rocket custom-alert-icon"></i>
+                <div>
+                    <strong>🚀 C'est fait ! Votre thème enfant est activé !</strong>
+                    <p class="mb-0">Vous verrez un message en haut de la page : "Nouveau thème activé : Astra Child". <br> 
+                        Votre site va maintenant utiliser le thème enfant !</p>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title mt-5">
+                <span class="badge bg-primary me-2">5</span>
+                <i class="fas fa-check-double"></i>
+                Vérifier que tout fonctionne correctement
+            </h3>
+            
+            <div class="custom-alert custom-alert-warning mb-4">
+                <i class="fas fa-search custom-alert-icon"></i>
+                <div>
+                    <strong>🔍 Étape importante : La vérification !</strong>
+                    <p class="mb-0">On va maintenant s'assurer que votre thème enfant fonctionne bien et que votre site n'a pas changé d'apparence (c'est normal, on n'a pas encore ajouté de personnalisations).</p>
+                </div>
+            </div>
+            
+            <h4 class="mt-4 mb-3"><i class="fas fa-clipboard-check me-2"></i>Checklist de vérification</h4>
+            
+            <div class="checklist" id="checklistVerification">
+                <div class="checklist-item" data-key="theme-activated">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Le thème enfant est actif</strong>
+                        <br>
+                        <small>Sur la page Apparence → Thèmes, "Astra Child" a une étiquette "Actif"</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="site-loads">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Le site se charge normalement</strong>
+                        <br>
+                        <small>Allez sur localhost:90/[votre-site]/ - le site s'affiche sans erreur</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="no-visual-change">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>L'apparence n'a PAS changé</strong>
+                        <br>
+                        <small>C'est NORMAL ! Le thème enfant hérite de tout Astra pour l'instant</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="no-errors">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Aucune erreur affichée</strong>
+                        <br>
+                        <small>Pas de message d'erreur blanc ou de texte rouge sur le site</small>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" data-key="files-exist">
+                    <div class="checklist-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Les 2 fichiers existent bien</strong>
+                        <br>
+                        <small>Dans C:\xampp\htdocs\[votre-site]\wp-content\themes\astra-child\ il y a bien style.css ET functions.php</small>
+                    </div>
+                </div>
+            </div>
+            
+            <h4 class="mt-5 mb-3"><i class="fas fa-wrench me-2"></i>Si quelque chose ne fonctionne pas...</h4>
+            
+            <div class="accordion" id="troubleshootingThemeEnfant">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#problem-theme-not-visible">
+                            <i class="fas fa-eye-slash text-danger me-2"></i>
+                            Le thème enfant n'apparaît pas dans Apparence → Thèmes
+                        </button>
+                    </h2>
+                    <div id="problem-theme-not-visible" class="accordion-collapse collapse show" data-bs-parent="#troubleshootingThemeEnfant">
+                        <div class="accordion-body">
+                            <strong>Causes possibles :</strong>
+                            <ol>
+                                <li><strong>Nom du dossier incorrect</strong> : Vérifiez qu'il s'appelle bien <code>astra-child</code> (tout en minuscules, avec un tiret)</li>
+                                <li><strong>Fichier style.css manquant ou mal nommé</strong> : Vérifiez qu'il s'appelle exactement <code>style.css</code> (pas style.css.txt !)</li>
+                                <li><strong>Erreur dans le fichier style.css</strong> : La ligne <code>Template: astra</code> doit être exactement comme ça</li>
+                            </ol>
+                            <p class="mb-0"><strong>Solution :</strong> Recommencez depuis l'étape 1, en faisant bien attention aux noms des fichiers et dossiers.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problem-white-screen">
+                            <i class="fas fa-file text-danger me-2"></i>
+                            Écran blanc après activation
+                        </button>
+                    </h2>
+                    <div id="problem-white-screen" class="accordion-collapse collapse" data-bs-parent="#troubleshootingThemeEnfant">
+                        <div class="accordion-body">
+                            <strong>Cause :</strong> Il y a une erreur PHP dans le fichier <code>functions.php</code>
+                            <br><br>
+                            <strong>Solutions :</strong>
+                            <ol>
+                                <li>Ouvrez <code>functions.php</code> dans le Bloc-notes</li>
+                                <li>Vérifiez que la toute première ligne est bien <code>&lt;?php</code></li>
+                                <li>Vérifiez qu'il n'y a PAS d'espace avant <code>&lt;?php</code></li>
+                                <li>Vérifiez qu'il n'y a PAS de <code>?&gt;</code> à la fin du fichier</li>
+                                <li>Si le problème persiste, copiez à nouveau le code complet depuis ce guide</li>
+                            </ol>
+                            <p class="mt-3 mb-0"><strong>En dernier recours :</strong> Supprimez le dossier <code>astra-child</code> et recommencez depuis le début. <br> Vous avez appris, ça ira plus vite la deuxième fois ! 😊</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problem-styles-not-loading">
+                            <i class="fas fa-paint-roller text-warning me-2"></i>
+                            Les styles ne se chargent pas
+                        </button>
+                    </h2>
+                    <div id="problem-styles-not-loading" class="accordion-collapse collapse" data-bs-parent="#troubleshootingThemeEnfant">
+                        <div class="accordion-body">
+                            <strong>Cause :</strong> Le fichier <code>functions.php</code> ne charge pas correctement les styles
+                            <br><br>
+                            <strong>Solutions :</strong>
+                            <ol>
+                                <li>Vérifiez que le fichier <code>functions.php</code> existe bien dans le dossier <code>astra-child</code></li>
+                                <li>Ouvrez-le et vérifiez qu'il contient bien le code complet (pas seulement le début)</li>
+                                <li>Videz le cache de ton navigateur : <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Suppr</kbd></li>
+                                <li>Rafraîchissez la page avec <kbd>Ctrl</kbd> + <kbd>F5</kbd></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="custom-alert custom-alert-success mt-5">
+                <i class="fas fa-trophy custom-alert-icon"></i>
+                <div>
+                    <strong>🏆 Félicitations ! Votre thème enfant est prêt !</strong>
+                    <p class="mb-2">Vous avez maintenant une base solide pour personnaliser votre site WordPress sans risque. <br> Toutes les modifications que vous ferez dans les prochains modules seront ajoutées dans le fichier <code>style.css</code> de votre thème enfant.</p>
+                    <p class="mb-0"><strong>Prochaine étape :</strong> Apprendre à modifier les polices, les couleurs, et bien plus encore ! <br> Continuez avec le Module 1 ci-dessous. 👇</p>
+                </div>
+            </div>
+        </section>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-bug"></i>
+                Activer le mode débogage (Recommandé)
+            </h3>
+            
+            <p>Le mode débogage vous permet de voir les erreurs PHP, très utile pendant le développement.</p>
+            
+            <div class="code-block-container">
+                <div class="code-block-header">
+                    <span class="code-block-title">📄 C:\xampp\htdocs\[votre-site]\wp-config.php (modifier ces lignes)</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'wp-config-code')">
+                        <i class="fas fa-copy"></i>
+                        <span>Copier</span>
+                    </button>
+                </div>
+                <pre><code id="wp-config-code" class="language-php">/**
+ * Mode débogage - UNIQUEMENT EN DÉVELOPPEMENT LOCAL
+ * ⚠️ Ne JAMAIS activer sur un site en production !
+ */
+define( 'WP_DEBUG', true );              // Active le débogage
+define( 'WP_DEBUG_LOG', true );          // Log dans wp-content/debug.log
+define( 'WP_DEBUG_DISPLAY', true );      // Affiche les erreurs à l'écran
+define( 'SCRIPT_DEBUG', true );          // Utilise versions non-minifiées
+</code></pre>
+            </div>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════
+             MODULE 1 : CHANGER LA POLICE
+             ═══════════════════════════════════════════════════════ -->
+        <section id="module-polices" class="content-section">
+            <div class="level-badge level-easy">
+                <i class="fas fa-smile"></i>
+                <span>Niveau : Facile</span>
+            </div>
+            
+            <h2 class="section-title">
+                <i class="fas fa-font"></i>
+                Module 1 : Changer la police d'écriture
+            </h2>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-book"></i>
+                Comprendre les polices web
+            </h3>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h5 class="card-title">Polices système</h5>
+                        <p class="card-text">Arial, Times, Georgia... Déjà installées sur tous les ordinateurs. Rapides mais limitées.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h5 class="card-title">Google Fonts</h5>
+                        <p class="card-text">Téléchargées depuis internet. Plus de 1400 polices gratuites disponibles !</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h5 class="card-title">Auto-hébergées</h5>
+                        <p class="card-text">Fichiers .woff2 sur ton serveur. Meilleur pour RGPD et performances.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-code"></i>
+                Méthode : Ajouter une police Google Fonts
+            </h3>
+            
+            <div class="custom-alert custom-alert-info">
+                <i class="fas fa-info-circle custom-alert-icon"></i>
+                <div>
+                    <strong>Vous allez apprendre à :</strong>
+                    <ul class="mb-0">
+                        <li>Choisir une police sur Google Fonts</li>
+                        <li>L'intégrer dans votre thème enfant</li>
+                        <li>L'appliquer à différents éléments (titres, texte, menu...)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h4 class="mt-4"><i class="fas fa-search me-2"></i>Étape 1 : Choisir une police</h4>
+            
+            <ol>
+                <li>Allez sur <a href="https://fonts.google.com/" target="_blank" rel="noopener">fonts.google.com <i class="fas fa-external-link-alt"></i></a></li>
+                <li>Parcourez et choisissez une police (ex: Poppins, Roboto, Montserrat)</li>
+                <li>Cédez sur la police pour voir les détails</li>
+                <li>Sélectionnez les variantes dont vous avez besoin :
+                    <ul>
+                        <li>Regular 400 (texte normal)</li>
+                        <li>Medium 500 ou Semi-Bold 600 (titres)</li>
+                        <li>Bold 700 (emphase)</li>
+                    </ul>
+                </li>
+                <li>Cliquez sur "View selected families" puis "Get embed code"</li>
+                <li>Copiez le code <code>@import</code></li>
+            </ol>
+            
+            <h4 class="mt-4"><i class="fas fa-code me-2"></i>Étape 2 : Ajouter dans style.css</h4>
+            
+            <div class="code-block-container">
+                <div class="code-block-header">
+                    <span class="code-block-title">📄 astra-child/style.css</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'font-import-code')">
+                        <i class="fas fa-copy"></i>
+                        <span>Copier</span>
+                    </button>
+                </div>
+                <pre class="line-numbers"><code id="font-import-code" class="language-css">/* ══════════════════════════════════════════════════════════════
+   🔤 IMPORT DE LA POLICE GOOGLE FONTS
+   ══════════════════════════════════════════════════════════════ */
+
+/* Ajouter tout en haut du fichier, après les commentaires d'en-tête */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ══════════════════════════════════════════════════════════════
+   🎨 APPLICATION DE LA POLICE
+   ══════════════════════════════════════════════════════════════ */
+
+/* Appliquer à tout le site */
+body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* Appliquer uniquement aux titres */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* Appliquer au menu de navigation */
+.nav-menu,
+.main-navigation,
+.menu-item a {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+}
+</code></pre>
+            </div>
+            
+            <h4 class="mt-4"><i class="fas fa-check me-2"></i>Étape 3 : Vérifier le résultat</h4>
+            
+            <ol>
+                <li>Sauvegardez le fichier <code>style.css</code></li>
+                <li>Allez sur <code>http://localhost:90/[votre-site]/</code></li>
+                <li>Rafraîchissez avec <kbd>Ctrl + F5</kbd> (videz le cache)</li>
+                <li>La police devrait avoir changé ! 🎉</li>
+            </ol>
+            
+            <div class="custom-alert custom-alert-warning">
+                <i class="fas fa-exclamation-triangle custom-alert-icon"></i>
+                <div>
+                    <strong>La police ne change pas ?</strong>
+                    <ul class="mb-0">
+                        <li>Vérifiez que le thème enfant est bien activé</li>
+                        <li>Videz le cache du navigateur (<kbd>Ctrl + Shift + Suppr</kbd>)</li>
+                        <li>Vérifiez la console (F12) pour des erreurs</li>
+                        <li>Vérifiez que l'URL Google Fonts est correcte</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Générateur de police -->
+            <h3 class="subsection-title">
+                <i class="fas fa-magic"></i>
+                Générateur de code police
+            </h3>
+            
+            <div class="generator-container">
+                <h4 class="generator-title">🎨 Générateur interactif</h4>
+                
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Choisissez une police</label>
+                        <select id="fontSelect" class="form-select">
+                            <option value="Poppins">Poppins</option>
+                            <option value="Roboto">Roboto</option>
+                            <option value="Montserrat">Montserrat</option>
+                            <option value="Open Sans">Open Sans</option>
+                            <option value="Lato">Lato</option>
+                            <option value="Raleway">Raleway</option>
+                            <option value="Nunito">Nunito</option>
+                            <option value="Ubuntu">Ubuntu</option>
+                            <option value="Playfair Display">Playfair Display</option>
+                            <option value="Merriweather">Merriweather</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label class="form-label">Variantes (graisses)</label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input font-weight-check" type="checkbox" value="300" id="fw300">
+                                <label class="form-check-label" for="fw300">Light (300)</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input font-weight-check" type="checkbox" value="400" id="fw400" checked>
+                                <label class="form-check-label" for="fw400">Regular (400)</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input font-weight-check" type="checkbox" value="600" id="fw600" checked>
+                                <label class="form-check-label" for="fw600">Semi-Bold (600)</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input font-weight-check" type="checkbox" value="700" id="fw700">
+                                <label class="form-check-label" for="fw700">Bold (700)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="form-label">Aperçu de la police</label>
+                    <div class="preview-area" id="fontPreview" style="font-family: 'Poppins', sans-serif;">
+                        <div>
+                            <h3 style="margin: 0;">Ceci est un titre</h3>
+                            <p style="margin: 0.5rem 0 0;">Ceci est un paragraphe de texte avec la police sélectionnée.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="form-label">Code CSS généré</label>
+                    <div class="code-block-container">
+                        <div class="code-block-header">
+                            <span class="code-block-title">Code à copier</span>
+                            <button class="copy-btn" onclick="copyCode(this, 'generated-font-code')">
+                                <i class="fas fa-copy"></i>
+                                <span>Copier</span>
+                            </button>
+                        </div>
+                        <pre><code id="generated-font-code" class="language-css">@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════
+             MODULE 2 : MODIFIER LES COULEURS
+             ═══════════════════════════════════════════════════════ -->
+        <section id="module-couleurs" class="content-section">
+            <div class="level-badge level-easy">
+                <i class="fas fa-smile"></i>
+                <span>Niveau : Facile</span>
+            </div>
+            
+            <h2 class="section-title">
+                <i class="fas fa-palette"></i>
+                Module 2 : Modifier les couleurs
+            </h2>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-eye"></i>
+                Identifier les couleurs actuelles
+            </h3>
+            
+            <div class="custom-alert custom-alert-info">
+                <i class="fas fa-info-circle custom-alert-icon"></i>
+                <div>
+                    <strong>Astuce de pro :</strong> Utilisez l'inspecteur de votre navigateur pour identifier les couleurs actuelles.
+                    <ol class="mb-0 mt-2">
+                        <li>Clic droit sur un élément → "Inspecter" (ou F12)</li>
+                        <li>Onglet "Styles" dans le panneau de droite</li>
+                        <li>Cherchez les propriétés <code>color</code>, <code>background-color</code>, etc.</li>
+                        <li>Cliquez sur le carré de couleur pour ouvrir le color picker</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-code"></i>
+                Changer les couleurs via CSS
+            </h3>
+            
+            <p>On va utiliser des <strong>variables CSS</strong> (CSS Custom Properties). <br> 
+                C'est la méthode moderne et la plus pratique !</p>
+            
+            <div class="code-block-container">
+                <div class="code-block-header">
+                    <span class="code-block-title">📄 astra-child/style.css</span>
+                    <button class="copy-btn" onclick="copyCode(this, 'colors-code')">
+                        <i class="fas fa-copy"></i>
+                        <span>Copier</span>
+                    </button>
+                </div>
+                <pre class="line-numbers"><code id="colors-code" class="language-css">/* ══════════════════════════════════════════════════════════════
+   🎨 PERSONNALISATION DES COULEURS
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Variables CSS personnalisées ── */
+:root {
+    --couleur-principale: #3498db;      /* Bleu */
+    --couleur-secondaire: #2ecc71;      /* Vert */
+    --couleur-accent: #e74c3c;          /* Rouge */
+    --couleur-texte: #333333;           /* Gris foncé */
+    --couleur-texte-clair: #777777;     /* Gris */
+    --couleur-fond: #ffffff;            /* Blanc */
+    --couleur-fond-alt: #f8f9fa;        /* Gris très clair */
+}
+
+/* ── Couleur de fond du site ── */
+body {
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+}
+
+/* ── Couleur des titres ── */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--couleur-principale);
+}
+
+/* ── Couleur des liens ── */
+a {
+    color: var(--couleur-principale);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--couleur-secondaire);
+}
+
+/* ── Couleur des boutons ── */
+.button,
+button,
+input[type="submit"] {
+    background-color: var(--couleur-principale);
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover,
+button:hover,
+input[type="submit"]:hover {
+    background-color: var(--couleur-secondaire);
+}
+
+/* ── Couleur du header ── */
+.site-header,
+header {
+    background-color: var(--couleur-fond);
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* ── Couleur du footer ── */
+.site-footer,
+footer {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+.site-footer a {
+    color: var(--couleur-secondaire);
+}
+</code></pre>
+            </div>
+            
+            <h3 class="subsection-title">
+                <i class="fas fa-magic"></i>
+                Générateur de palette de couleurs
+            </h3>
+            
+            <div class="generator-container">
+                <h4 class="generator-title">🎨 Choisis tes couleurs</h4>
+                
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Couleur principale</label>
+                        <input type="color" class="form-control form-control-color w-100" id="colorPrimary" value="#3498db">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Couleur secondaire</label>
+                        <input type="color" class="form-control form-control-color w-100" id="colorSecondary" value="#2ecc71">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Couleur accent</label>
+                        <input type="color" class="form-control form-control-color w-100" id="colorAccent" value="#e74c3c">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Couleur texte</label>
+                        <input type="color" class="form-control form-control-color w-100" id="colorText" value="#333333">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Couleur fond</label>
+                        <input type="color" class="form-control form-control-color w-100" id="colorBackground" value="#ffffff">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Couleur fond alternatif</label>
+                        <input type="color" class="form-control form-control-color w-100" id="colorBackgroundAlt" value="#f8f9fa">
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="form-label">Aperçu de la palette</label>
+                    <div class="preview-area" id="colorPreview">
+                        <div class="row g-2">
+                            <div class="col-2">
+                                <div id="previewPrimary" style="width: 100%; height: 80px; border-radius: 8px; background: #3498db;"></div>
+                                <small class="d-block text-center mt-1">Principale</small>
+                            </div>
+                            <div class="col-2">
+                                <div id="previewSecondary" style="width: 100%; height: 80px; border-radius: 8px; background: #2ecc71;"></div>
+                                <small class="d-block text-center mt-1">Secondaire</small>
+                            </div>
+                            <div class="col-2">
+                                <div id="previewAccent" style="width: 100%; height: 80px; border-radius: 8px; background: #e74c3c;"></div>
+                                <small class="d-block text-center mt-1">Accent</small>
+                            </div>
+                            <div class="col-2">
+                                <div id="previewText" style="width: 100%; height: 80px; border-radius: 8px; background: #333333;"></div>
+                                <small class="d-block text-center mt-1">Texte</small>
+                            </div>
+                            <div class="col-2">
+                                <div id="previewBackground" style="width: 100%; height: 80px; border-radius: 8px; background: #ffffff; border: 2px solid #ddd;"></div>
+                                <small class="d-block text-center mt-1">Fond</small>
+                            </div>
+                            <div class="col-2">
+                                <div id="previewBackgroundAlt" style="width: 100%; height: 80px; border-radius: 8px; background: #f8f9fa;"></div>
+                                <small class="d-block text-center mt-1">Fond alt</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="form-label">Code CSS généré</label>
+                    <div class="code-block-container">
+                        <div class="code-block-header">
+                            <span class="code-block-title">Code à copier</span>
+                            <button class="copy-btn" onclick="copyCode(this, 'generated-color-code')">
+                                <i class="fas fa-copy"></i>
+                                <span>Copier</span>
+                            </button>
+                        </div>
+                        <pre><code id="generated-color-code" class="language-css">:root {
+    --couleur-principale: #3498db;
+    --couleur-secondaire: #2ecc71;
+    --couleur-accent: #e74c3c;
+    --couleur-texte: #333333;
+    --couleur-fond: #ffffff;
+    --couleur-fond-alt: #f8f9fa;
+}
+
+body {
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+}
+
+h1, h2, h3 {
+    color: var(--couleur-principale);
+}
+
+a {
+    color: var(--couleur-principale);
+}
+
+a:hover {
+    color: var(--couleur-secondaire);
+}
+</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════
+             FAQ
+             ═══════════════════════════════════════════════════════ -->
+        <section id="faq" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-question-circle"></i>
+                Questions fréquentes (FAQ)
+            </h2>
+            
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            <i class="fas fa-sync-alt text-warning me-2"></i>
+                            Mes modifications ne s'affichent pas, que faire ?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            <strong>Solutions dans l'ordre :</strong>
+                            <ol>
+                                <li><strong>Videz le cache du navigateur :</strong> <kbd>Ctrl + F5</kbd> (ou <kbd>Cmd + Shift + R</kbd> sur Mac)</li>
+                                <li><strong>Vérifiez que le thème enfant est activé :</strong> WP Admin → Apparence → Thèmes</li>
+                                <li><strong>Vérifiez que vous éditez le bon fichier :</strong> Celui dans <code>astral-child</code></li>
+                                <li><strong>Regardez la console du navigateur :</strong> F12 → Onglet Console → Cherche les erreurs</li>
+                                <li><strong>Vérifiez les permissions :</strong> Les fichiers doivent être en lecture/écriture</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            <i class="fas fa-bug text-danger me-2"></i>
+                            Comment voir les erreurs PHP ?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            <p><strong>Méthode 1 : Activer WP_DEBUG</strong></p>
+                            <p>Dans <code>wp-config.php</code>, ajoute :</p>
+                            <pre><code class="language-php">define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );
+define( 'WP_DEBUG_DISPLAY', true );</code></pre>
+                            <p>Les erreurs s'afficheront à l'écran et seront loguées dans <code>wp-content/debug.log</code></p>
+                            
+                            <p class="mt-3"><strong>Méthode 2 : Regarder les logs Apache</strong></p>
+                            <p>Dans XAMPP Control Panel → Logs → Apache (error.log)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            <i class="fas fa-undo text-info me-2"></i>
+                            Comment revenir en arrière si je fais une erreur ?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            <strong>Solutions :</strong>
+                            <ol>
+                                <li><strong>Sauvegardez régulières :</strong> Copiez votre dossier <code>astra-child</code> régulièrement</li>
+                                <li><strong>Utilisez Git :</strong> Initialisez un dépôt Git dans votre thème enfant</li>
+                                <li><strong>En cas de panique :</strong> Supprimez le contenu de <code>style.css</code> (gardez juste l'en-tête) et recommencez</li>
+                                <li><strong>Le pire des cas :</strong> Supprimez le dossier <code>astra-child</code> et recommencez depuis zéro</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            <i class="fas fa-rocket text-success me-2"></i>
+                            Comment passer de localhost à un vrai hébergeur ?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            <strong>Étapes simplifiées :</strong>
+                            <ol>
+                                <li><strong>Exporter la base de données :</strong>
+                                    <ul>
+                                        <li>Allez sur <code>http://localhost:90/phpmyadmin/</code></li>
+                                        <li>Sélectionnez votre base WordPress</li>
+                                        <li>Onglet "Exporter" → Format SQL → Exécuter</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Transférer les fichiers :</strong>
+                                    <ul>
+                                        <li>Utilisez FileZilla (FTP) pour envoyer tous les fichiers WordPress</li>
+                                        <li>Ou utilisez le gestionnaire de fichiers de votre hébergeur</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Importer la base de données :</strong>
+                                    <ul>
+                                        <li>phpMyAdmin chez ton hébergeur</li>
+                                        <li>Importer le fichier SQL</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Modifier wp-config.php :</strong>
+                                    <ul>
+                                        <li>DB_NAME, DB_USER, DB_PASSWORD avec les infos de l'hébergeur</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Mettre à jour les URLs :</strong>
+                                    <ul>
+                                        <li>Utilisez un plugin comme "Better Search Replace"</li>
+                                        <li>Remplace <code>http://localhost:90/[votre-site]</code> par <code>https://votre-domaine.com</code></li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════
+             RESSOURCES
+             ═══════════════════════════════════════════════════════ -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-toolbox"></i>
+                Ressources utiles
+            </h2>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-font"></i>
+                        </div>
+                        <h5 class="card-title">Google Fonts</h5>
+                        <p class="card-text">Plus de 1400 polices gratuites</p>
+                        <a href="https://fonts.google.com/" target="_blank" class="btn btn-sm btn-primary">
+                            Visiter <i class="fas fa-external-link-alt ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h5 class="card-title">Coolors.co</h5>
+                        <p class="card-text">Générateur de palettes de couleurs</p>
+                        <a href="https://coolors.co/" target="_blank" class="btn btn-sm btn-primary">
+                            Visiter <i class="fas fa-external-link-alt ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-icons"></i>
+                        </div>
+                        <h5 class="card-title">Font Awesome</h5>
+                        <p class="card-text">Bibliothèque d'icônes gratuite</p>
+                        <a href="https://fontawesome.com/" target="_blank" class="btn btn-sm btn-primary">
+                            Visiter <i class="fas fa-external-link-alt ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h5 class="card-title">VS Code</h5>
+                        <p class="card-text">Éditeur de code recommandé</p>
+                        <a href="https://code.visualstudio.com/" target="_blank" class="btn btn-sm btn-primary">
+                            Télécharger <i class="fas fa-external-link-alt ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <h5 class="card-title">Unsplash</h5>
+                        <p class="card-text">Images gratuites haute qualité</p>
+                        <a href="https://unsplash.com/" target="_blank" class="btn btn-sm btn-primary">
+                            Visiter <i class="fas fa-external-link-alt ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <h5 class="card-title">GetWaves.io</h5>
+                        <p class="card-text">Générateur de vagues SVG</p>
+                        <a href="https://getwaves.io/" target="_blank" class="btn btn-sm btn-primary">
+                            Visiter <i class="fas fa-external-link-alt ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="footer-title">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        À propos
+                    </h5>
+                    <p>Guide créé par <strong>MODE 83</strong> pour les formations DWWM.</p>
+                    <p class="mb-0">Environnement de développement : XAMPP localhost:90</p>
+                </div>
+                
+                <div class="col-md-4">
+                    <h5 class="footer-title">
+                        <i class="fas fa-link me-2"></i>
+                        Liens rapides
+                    </h5>
+                    <a href="#intro" class="footer-link">Introduction</a>
+                    <a href="#xampp-config" class="footer-link">Configuration XAMPP</a>
+                    <a href="#theme-enfant" class="footer-link">Créer un thème enfant</a>
+                    <a href="#faq" class="footer-link">FAQ</a>
+                </div>
+                
+                <div class="col-md-4">
+                    <h5 class="footer-title">
+                        <i class="fas fa-heart me-2"></i>
+                        Support
+                    </h5>
+                    <p>Des questions ? N'hésite pas à demander de l'aide à ton formateur !</p>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-outline-light btn-sm" onclick="document.getElementById('checklistPrerequis').scrollIntoView({behavior: 'smooth'})">
+                            <i class="fas fa-clipboard-check me-1"></i>
+                            Checklist
+                        </button>
+                        <button class="btn btn-outline-light btn-sm" onclick="document.getElementById('faq').scrollIntoView({behavior: 'smooth'})">
+                            <i class="fas fa-question-circle me-1"></i>
+                            FAQ
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4" style="border-color: var(--border-color);">
+            
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 MODE 83 - Formation professionnelle en développement web</p>
+                <p class="mt-2 mb-0">
+                    <small>Fait avec ❤️ pour les apprenants DWWM</small>
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bouton retour en haut -->
+    <button id="scrollToTop" title="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    
+    <!-- Prism.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" crossorigin="anonymous"></script>
+    
+    <script>
+        // ═══════════════════════════════════════════════════════
+        // GESTIONNAIRE D'ERREURS GLOBAL
+        // ═══════════════════════════════════════════════════════
+        window.addEventListener('error', function(e) {
+            // Ignorer les erreurs des scripts externes
+            if (e.message === 'Script error.' || e.message.includes('Prism') || e.message.includes('tokenize')) {
+                e.preventDefault();
+                return true;
+            }
+        });
+        
+        // Fonction helper pour highlight Prism de manière sûre
+        function safeHighlightPrism(element) {
+            // Attendre un peu que Prism soit complètement chargé
+            setTimeout(function() {
+                try {
+                    if (typeof Prism !== 'undefined' && 
+                        Prism.highlightElement && 
+                        typeof Prism.highlightElement === 'function' &&
+                        element) {
+                        Prism.highlightElement(element);
+                    }
+                } catch (e) {
+                    // Ignorer silencieusement les erreurs Prism
+                }
+            }, 100);
+        }
+        
+        // Attendre que le DOM soit complètement chargé
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // ═══════════════════════════════════════════════════════
+            // BARRE DE PROGRESSION AU SCROLL
+            // ═══════════════════════════════════════════════════════
+            const progressBar = document.getElementById('progressBar');
+            const scrollTopBtn = document.getElementById('scrollToTop');
+            
+            if (progressBar && scrollTopBtn) {
+                window.addEventListener('scroll', function() {
+                    try {
+                        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                        progressBar.style.width = scrolled + '%';
+                        
+                        // Afficher/masquer le bouton retour en haut
+                        if (winScroll > 300) {
+                            scrollTopBtn.classList.add('show');
+                        } else {
+                            scrollTopBtn.classList.remove('show');
+                        }
+                    } catch (e) {
+                        // Ignorer les erreurs silencieusement
+                    }
+                });
+                
+                // Bouton retour en haut
+                scrollTopBtn.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // ═══════════════════════════════════════════════════════
+            // TOGGLE THÈME SOMBRE/CLAIR
+            // ═══════════════════════════════════════════════════════
+            const themeToggle = document.getElementById('themeToggle');
+            const htmlElement = document.documentElement;
+            
+            if (themeToggle && htmlElement) {
+                function updateThemeIcon(theme) {
+                    const icon = themeToggle.querySelector('i');
+                    if (icon) {
+                        if (theme === 'dark') {
+                            icon.classList.remove('fa-moon');
+                            icon.classList.add('fa-sun');
+                        } else {
+                            icon.classList.remove('fa-sun');
+                            icon.classList.add('fa-moon');
+                        }
+                    }
+                }
+                
+                try {
+                    // Charger le thème sauvegardé
+                    const savedTheme = localStorage.getItem('theme') || 'light';
+                    htmlElement.setAttribute('data-theme', savedTheme);
+                    updateThemeIcon(savedTheme);
+                    
+                    themeToggle.addEventListener('click', function() {
+                        try {
+                            const currentTheme = htmlElement.getAttribute('data-theme');
+                            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                            
+                            htmlElement.setAttribute('data-theme', newTheme);
+                            localStorage.setItem('theme', newTheme);
+                            updateThemeIcon(newTheme);
+                        } catch (e) {
+                            // Fallback si localStorage n'est pas disponible
+                            const currentTheme = htmlElement.getAttribute('data-theme');
+                            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                            htmlElement.setAttribute('data-theme', newTheme);
+                            updateThemeIcon(newTheme);
+                        }
+                    });
+                } catch (e) {
+                    // Si localStorage n'est pas disponible, continuer sans sauvegarde
+                }
+            }
+            
+            // ═══════════════════════════════════════════════════════
+            // CHECKLIST INTERACTIVE
+            // ═══════════════════════════════════════════════════════
+            const checklistItems = document.querySelectorAll('.checklist-item');
+            if (checklistItems.length > 0) {
+                checklistItems.forEach(item => {
+                    const key = item.getAttribute('data-key');
+                    
+                    if (key) {
+                        try {
+                            // Charger l'état sauvegardé
+                            if (localStorage.getItem('checklist-' + key) === 'true') {
+                                item.classList.add('checked');
+                            }
+                        } catch (e) {
+                            // Ignorer si localStorage n'est pas disponible
+                        }
+                        
+                        // Toggle au clic
+                        item.addEventListener('click', function() {
+                            this.classList.toggle('checked');
+                            const isChecked = this.classList.contains('checked');
+                            try {
+                                localStorage.setItem('checklist-' + key, isChecked);
+                            } catch (e) {
+                                // Ignorer si localStorage n'est pas disponible
+                            }
+                        });
+                    }
+                });
+            }
+            // ═══════════════════════════════════════════════════════
+            // GÉNÉRATEUR DE POLICE
+            // ═══════════════════════════════════════════════════════
+            const fontSelect = document.getElementById('fontSelect');
+            const fontPreview = document.getElementById('fontPreview');
+            const fontWeightChecks = document.querySelectorAll('.font-weight-check');
+            const generatedFontCode = document.getElementById('generated-font-code');
+            
+            if (fontSelect && fontPreview && fontWeightChecks.length > 0 && generatedFontCode) {
+                function updateFontGenerator() {
+                    try {
+                        const selectedFont = fontSelect.value;
+                        const selectedWeights = Array.from(fontWeightChecks)
+                            .filter(check => check.checked)
+                            .map(check => check.value);
+                        
+                        // Mettre à jour l'aperçu
+                        fontPreview.style.fontFamily = `'${selectedFont}', sans-serif`;
+                        
+                        // Générer le code
+                        const weightsStr = selectedWeights.join(';');
+                        const importUrl = `https://fonts.googleapis.com/css2?family=${selectedFont.replace(/ /g, '+')}:wght@${weightsStr}&display=swap`;
+                        
+                        const generatedCode = `@import url('${importUrl}');
+
+body {
+    font-family: '${selectedFont}', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: '${selectedFont}', sans-serif;
+    font-weight: ${selectedWeights[selectedWeights.length - 1] || '600'};
+}`;
+                        
+                        generatedFontCode.textContent = generatedCode;
+                        
+                        // Highlight avec Prism de manière sûre
+                        safeHighlightPrism(generatedFontCode);
+                    } catch (e) {
+                        // Ignorer les erreurs
+                    }
+                }
+                
+                fontSelect.addEventListener('change', updateFontGenerator);
+                fontWeightChecks.forEach(check => {
+                    check.addEventListener('change', updateFontGenerator);
+                });
+            }
+            
+            // ═══════════════════════════════════════════════════════
+            // GÉNÉRATEUR DE COULEURS
+            // ═══════════════════════════════════════════════════════
+            const colorInputs = {
+                primary: document.getElementById('colorPrimary'),
+                secondary: document.getElementById('colorSecondary'),
+                accent: document.getElementById('colorAccent'),
+                text: document.getElementById('colorText'),
+                background: document.getElementById('colorBackground'),
+                backgroundAlt: document.getElementById('colorBackgroundAlt')
+            };
+            
+            const colorPreviews = {
+                primary: document.getElementById('previewPrimary'),
+                secondary: document.getElementById('previewSecondary'),
+                accent: document.getElementById('previewAccent'),
+                text: document.getElementById('previewText'),
+                background: document.getElementById('previewBackground'),
+                backgroundAlt: document.getElementById('previewBackgroundAlt')
+            };
+            
+            const generatedColorCode = document.getElementById('generated-color-code');
+            
+            // Vérifier que tous les éléments existent
+            const allColorInputsExist = Object.values(colorInputs).every(input => input !== null);
+            const allColorPreviewsExist = Object.values(colorPreviews).every(preview => preview !== null);
+            
+            if (allColorInputsExist && allColorPreviewsExist && generatedColorCode) {
+                function updateColorGenerator() {
+                    try {
+                        // Mettre à jour les aperçus
+                        Object.keys(colorInputs).forEach(key => {
+                            if (colorInputs[key] && colorPreviews[key]) {
+                                colorPreviews[key].style.background = colorInputs[key].value;
+                            }
+                        });
+                        
+                        // Générer le code
+                        const generatedCode = `:root {
+    --couleur-principale: ${colorInputs.primary.value};
+    --couleur-secondaire: ${colorInputs.secondary.value};
+    --couleur-accent: ${colorInputs.accent.value};
+    --couleur-texte: ${colorInputs.text.value};
+    --couleur-fond: ${colorInputs.background.value};
+    --couleur-fond-alt: ${colorInputs.backgroundAlt.value};
+}
+
+body {
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+}
+
+h1, h2, h3 {
+    color: var(--couleur-principale);
+}
+
+a {
+    color: var(--couleur-principale);
+}
+
+a:hover {
+    color: var(--couleur-secondaire);
+}`;
+                        
+                        generatedColorCode.textContent = generatedCode;
+                        
+                        // Highlight avec Prism de manière sûre
+                        safeHighlightPrism(generatedColorCode);
+                    } catch (e) {
+                        // Ignorer les erreurs
+                    }
+                }
+                
+                Object.values(colorInputs).forEach(input => {
+                    if (input) {
+                        input.addEventListener('input', updateColorGenerator);
+                    }
+                });
+            }
+            
+            // ═══════════════════════════════════════════════════════
+            // SCROLL SPY POUR LA NAVIGATION
+            // ═══════════════════════════════════════════════════════
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            if (sections.length > 0 && navLinks.length > 0) {
+                window.addEventListener('scroll', function() {
+                    try {
+                        let current = '';
+                        
+                        sections.forEach(section => {
+                            const sectionTop = section.offsetTop;
+                            if (window.pageYOffset >= (sectionTop - 100)) {
+                                current = section.getAttribute('id');
+                            }
+                        });
+                        
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            const href = link.getAttribute('href');
+                            if (href === '#' + current) {
+                                link.classList.add('active');
+                            }
+                        });
+                    } catch (e) {
+                        // Ignorer les erreurs
+                    }
+                });
+            }
+            
+            // ═══════════════════════════════════════════════════════
+            // ANIMATIONS AU SCROLL
+            // ═══════════════════════════════════════════════════════
+            if ('IntersectionObserver' in window) {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -100px 0px'
+                };
+                
+                const observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('fade-in-up');
+                        }
+                    });
+                }, observerOptions);
+                
+                const elementsToObserve = document.querySelectorAll('.feature-card, .custom-alert, .code-block-container');
+                elementsToObserve.forEach(el => {
+                    observer.observe(el);
+                });
+            }
+            
+        }); // Fin DOMContentLoaded
+        
+        // Initialiser Prism après que tout soit chargé
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                try {
+                    if (typeof Prism !== 'undefined' && Prism.highlightAll && typeof Prism.highlightAll === 'function') {
+                        Prism.highlightAll();
+                    }
+                } catch (e) {
+                    // Ignorer les erreurs Prism
+                }
+            }, 200);
+        });
+        
+        // ═══════════════════════════════════════════════════════
+        // FONCTIONS GLOBALES (appelées depuis HTML)
+        // ═══════════════════════════════════════════════════════
+        function copyCode(button, codeId) {
+            try {
+                const codeElement = document.getElementById(codeId);
+                if (!codeElement) return;
+                
+                const text = codeElement.textContent;
+                
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function() {
+                        const originalHTML = button.innerHTML;
+                        button.innerHTML = '<i class="fas fa-check"></i><span>Copié !</span>';
+                        button.classList.add('copied');
+                        
+                        setTimeout(function() {
+                            button.innerHTML = originalHTML;
+                            button.classList.remove('copied');
+                        }, 2000);
+                    }).catch(function() {
+                        // Fallback : sélectionner le texte
+                        fallbackCopy(text, button);
+                    });
+                } else {
+                    // Fallback pour les navigateurs plus anciens
+                    fallbackCopy(text, button);
+                }
+            } catch (e) {
+                // Ignorer les erreurs
+            }
+        }
+        
+        function copyToClipboard(text) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(function() {
+                        // Ignorer les erreurs
+                    });
+                } else {
+                    // Fallback
+                    fallbackCopy(text);
+                }
+            } catch (e) {
+                // Ignorer les erreurs
+            }
+        }
+        
+        function fallbackCopy(text, button) {
+            try {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                
+                try {
+                    document.execCommand('copy');
+                    if (button) {
+                        const originalHTML = button.innerHTML;
+                        button.innerHTML = '<i class="fas fa-check"></i><span>Copié !</span>';
+                        button.classList.add('copied');
+                        
+                        setTimeout(function() {
+                            button.innerHTML = originalHTML;
+                            button.classList.remove('copied');
+                        }, 2000);
+                    }
+                } catch (err) {
+                    // Ignorer les erreurs
+                }
+                
+                document.body.removeChild(textArea);
+            } catch (e) {
+                // Ignorer les erreurs
+            }
+        }
+    </script>
+</body>
+</html>
